@@ -1,0 +1,17 @@
+{
+  "name": "FlipZ — PDF to Flipbook Studio",
+  "short_name": "FlipZ",
+  "description": "Biến file PDF thành sách lật trang 3D, tạo mã QR, link xem LAN và xuất file HTML chạy 100% offline.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F6F0",
+  "theme_color": "#18181B",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

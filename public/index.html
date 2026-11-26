@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlipZ — Biến PDF, Word, PPTX thành Sách Lật 3D &amp; QR Offline</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navbar -->
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="FlipZ Trang chủ">
+        <img class="brand-logo" src="/icon.svg" alt="" width="40" height="40">
+        <div class="brand-text">
+          <span class="brand-name">
+            FlipZ
+            <span class="brand-tag">OFFLINE READY</span>
+          </span>
+          <span class="brand-sub">PDF · Word · PPTX → Sách lật 3D · QR · HTML độc lập</span>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <button type="button" class="status-pill" id="serverStatusBtn" title="Xem cách kết nối Wi-Fi nội bộ &amp; Offline">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="serverStatusText">Đang kiểm tra mạng nội bộ...</span>
+        </button>
+        <button type="button" class="btn btn-icon" id="themeToggleBtn" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">
+          🌙
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Upload Hero Card -->
+      <section class="card hero-card" aria-labelledby="heroHeading">
+        <div class="hero-header">
+          <div>
+            <h1 class="hero-title" id="heroHeading">
+              Thả PDF, Word, PPTX vào — nhận ngay <span class="highlight">Sách Lật 3D</span>
+            </h1>
+            <p class="hero-desc">
+              Tự tối ưu bố cục Slide 16:9 / tài liệu Word, tự lấy dấu trang mục lục, tạo mã QR và xuất file <strong>.html độc lập</strong> bật không cần Internet.
+            </p>
+          </div>
+        </div>
+
+        <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Kéo thả hoặc nhấn để chọn file PDF, Word hoặc PowerPoint">
+          <input type="file" id="pdfInput" accept=".pdf,.docx,.doc,.rtf,.odt,.pptx,.ppt,.ppsx,.odp,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.ms-powerpoint" class="sr-only">
+          <div class="dropzone-icon" aria-hidden="true">📖</div>
+          <p class="dropzone-title">Kéo thả file PDF, Word hoặc PowerPoint vào đây</p>
+          <p class="dropzone-hint">Giữ nguyên font tiếng Việt, bảng biểu &amp; bố cục slide · Xử lý 100% cục bộ trên máy bạn</p>
+          <div class="format-pills" aria-hidden="true">
+            <span class="format-pill pdf">PDF</span>
+            <span class="format-pill word">WORD (.docx / .doc)</span>
+            <span class="format-pill pptx">POWERPOINT (.pptx / .ppt)</span>
+          </div>
+          <div>
+            <button type="button" class="btn btn-primary btn-lg" id="pickFileBtn">
+              ⚡ Chọn file ngay
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Options -->
+        <div class="options-strip">
+          <div class="option-box">
+            <span class="option-label">Chất lượng ảnh</span>
+            <div class="pill-group" role="radiogroup" aria-label="Chất lượng ảnh">
+              <button type="button" class="pill-radio" data-quality="light">Nhẹ</button>
+              <button type="button" class="pill-radio active" data-quality="standard">Chuẩn</button>
+              <button type="button" class="pill-radio" data-quality="hd">Sắc nét</button>
+            </div>
+          </div>
+
+          <div class="option-box">
+            <span class="option-label">Kiểu hiển thị</span>
+            <div class="pill-group" role="radiogroup" aria-label="Kiểu hiển thị trang">
+              <button type="button" class="pill-radio active" data-layout="auto" title="Tự chọn 1 trang lớn cho Slide PPTX và 2 trang sách cho Word/PDF dọc">Tự động</button>
+              <button type="button" class="pill-radio" data-layout="double">2 trang</button>
+              <button type="button" class="pill-radio" data-layout="single">1 trang</button>
+            </div>
+          </div>
+
+          <div class="option-box">
+            <span class="option-label">Vibe nền sách</span>
+            <div class="swatch-group" role="radiogroup" aria-label="Vibe nền sách">
+              <button type="button" class="swatch active" data-vibe="cream" style="background:#f5f1e6" title="Kem tối giản"></button>
+              <button type="button" class="swatch" data-vibe="dark" style="background:#1c1c28" title="Tối đêm chill"></button>
+              <button type="button" class="swatch" data-vibe="violet" style="background:#dcd1ff" title="Tím Gen Z"></button>
+              <button type="button" class="swatch" data-vibe="matcha" style="background:#c7e8d3" title="Xanh Matcha"></button>
+            </div>
+          </div>
+
+          <div class="option-box">
+            <span class="option-label">Hiệu ứng &amp; Âm thanh</span>
+            <label class="toggle-row">
+              <span>Bìa cứng 3D</span>
+              <input type="checkbox" id="hardCoverToggle" checked>
+            </label>
+            <label class="toggle-row">
+              <span>Tiếng lật giấy</span>
+              <input type="checkbox" id="soundOptionToggle" checked>
+            </label>
+          </div>
+        </div>
+
+        <!-- Progress Panel -->
+        <div class="progress-panel hidden" id="progressPanel" aria-live="polite">
+          <div class="progress-top">
+            <span id="progressLabel">Đang đọc file PDF...</span>
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Flipbook Workspace -->
+      <section class="workspace-grid hidden" id="workspaceSection" aria-label="Xem trước và chia sẻ sách lật">
+        <!-- Left: Interactive Flipbook Stage -->
+        <div class="card stage-card">
+          <div class="stage-header">
+            <input type="text" class="book-title-input" id="activeBookTitle" aria-label="Tên cuốn sách" placeholder="Tên cuốn sách...">
+            <div class="book-meta-badges">
+              <span class="mini-badge hidden" id="activeSourceBadge">PDF</span>
+              <span class="mini-badge" id="activePageCountBadge">0 trang</span>
+              <span class="mini-badge" id="activeSizeBadge">0 MB</span>
+            </div>
+          </div>
+
+          <div class="book-viewport vibe-cream" id="bookViewport">
+            <div class="book-zoom-layer" id="bookZoomLayer">
+              <div class="flipbook-mount" id="flipbookMount"></div>
+            </div>
+          </div>
+
+          <div class="stage-controls">
+            <div class="nav-cluster">
+              <button type="button" class="btn btn-sm" id="firstPageBtn" title="Trang đầu">⏮</button>
+              <button type="button" class="btn btn-sm btn-primary" id="prevPageBtn" title="Trang trước (←)">◀ Trước</button>
+              <div class="page-counter">
+                <input type="number" class="page-jump-input" id="pageJumpInput" min="1" value="1" aria-label="Nhảy đến trang">
+                <span id="pageTotalLabel">/ 1</span>
+              </div>
+              <button type="button" class="btn btn-sm btn-primary" id="nextPageBtn" title="Trang sau (→)">Sau ▶</button>
+              <button type="button" class="btn btn-sm" id="lastPageBtn" title="Trang cuối">⏭</button>
+            </div>
+
+            <div class="nav-cluster">
+              <button type="button" class="btn btn-sm" id="layoutModeBtn" title="Chuyển chế độ 2 trang (Sách) / 1 trang (Slide)">📖 2 trang</button>
+              <button type="button" class="btn btn-sm" id="toggleBookmarkBtn" title="Đánh dấu trang hiện tại (B)">🔖 Đánh dấu</button>
+              <button type="button" class="btn btn-sm" id="previewSoundBtn" title="Bật/tắt tiếng lật giấy">🔊</button>
+              <button type="button" class="btn btn-sm" id="zoomOutBtn" title="Thu nhỏ">−</button>
+              <button type="button" class="btn btn-sm" id="zoomResetBtn" title="Đặt lại 100%">100%</button>
+              <button type="button" class="btn btn-sm" id="zoomInBtn" title="Phóng to">+</button>
+              <button type="button" class="btn btn-sm" id="fullscreenBtn" title="Toàn màn hình">⛶</button>
+            </div>
+          </div>
+
+          <!-- Bookmarks Ribbon -->
+          <div class="bookmarks-bar" aria-label="Danh sách dấu trang">
+            <div class="bookmarks-head">
+              <span class="bookmarks-title">🔖 Dấu trang (<span id="bookmarkCountLabel">0</span>)</span>
+              <div class="bookmark-add-row">
+                <input type="text" class="bookmark-label-input" id="bookmarkLabelInput" maxlength="40" placeholder="Tên dấu trang (vd: Chương 1)..." aria-label="Tên dấu trang">
+                <button type="button" class="btn btn-sm btn-violet" id="addBookmarkNamedBtn">+ Lưu trang này</button>
+              </div>
+            </div>
+            <div class="bookmarks-list" id="bookmarksList"></div>
+            <div class="bookmarks-empty" id="bookmarksEmpty">
+              Chưa có dấu trang nào — bấm <strong>🔖 Đánh dấu</strong> hoặc nhập tên rồi lưu để nhảy nhanh sang trang đó!
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: QR Code, Link & Offline HTML Export -->
+        <aside class="card share-card" aria-label="Mã QR, Link và Xuất Offline">
+          <div>
+            <p class="section-kicker">Chia sẻ &amp; Offline</p>
+            <h2 class="share-title">Quét mã QR hoặc tải HTML</h2>
+          </div>
+
+          <div class="qr-frame">
+            <canvas id="qrCanvas" width="420" height="420" aria-label="Mã QR dẫn tới sách lật trang"></canvas>
+            <span class="qr-caption" id="qrCaption">Quét bằng điện thoại cùng Wi-Fi (không cần Internet)</span>
+          </div>
+
+          <div class="host-select-row hidden" id="hostSelectRow">
+            <label for="hostSelect" class="option-label">Chọn địa chỉ mạng cho QR</label>
+            <select id="hostSelect" class="host-select"></select>
+          </div>
+
+          <div class="link-box">
+            <input type="text" id="shareLinkInput" class="link-input" readonly aria-label="Đường dẫn sách lật">
+            <button type="button" class="btn btn-sm" id="copyLinkBtn" title="Sao chép link">Copy</button>
+          </div>
+
+          <div class="action-row-2">
+            <a class="btn btn-sm" id="openBookLinkBtn" href="#" target="_blank" rel="noopener">↗ Mở link</a>
+            <button type="button" class="btn btn-sm btn-violet" id="downloadQrBtn">⬇ Tải ảnh QR</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <button type="button" class="btn btn-primary btn-lg btn-block" id="exportHtmlBtn">
+            ⚡ Xuất file HTML độc lập
+          </button>
+
+          <p class="offline-note" id="offlineNote">
+            <strong>100% Offline:</strong> File <code>.html</code> xuất ra chứa sẵn toàn bộ hiệu ứng lật sách và hình ảnh. Gửi qua USB/Zalo, tắt mạng hoàn toàn vẫn bấm mở bình thường!
+          </p>
+        </aside>
+      </section>
+
+      <!-- Saved Books Library -->
+      <section class="library-section" aria-labelledby="libraryHeading">
+        <div class="library-header">
+          <h2 class="library-title" id="libraryHeading">📚 Kệ sách đã tạo</h2>
+          <span class="mini-badge" id="libraryCountBadge">0 cuốn</span>
+        </div>
+        <div class="library-grid" id="libraryGrid"></div>
+        <div class="empty-state" id="libraryEmpty">
+          Chưa có cuốn sách nào. Hãy kéo thả một file PDF ở trên để tạo cuốn sách lật 3D đầu tiên nhé! ✨
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Server / Offline Info Dialog -->
+  <dialog class="flipz-dialog" id="infoDialog">
+    <div class="dialog-head">
+      <h3>📡 Kết nối Wi-Fi nội bộ &amp; Offline</h3>
+      <button type="button" class="btn btn-sm" id="closeInfoDialogBtn">Đóng</button>
+    </div>
+    <div class="info-list" id="infoDialogBody">
+      <div class="info-item">
+        <strong>1. Quét mã QR không cần Internet (Mạng LAN / Wi-Fi)</strong>
+        Điện thoại và máy tính chỉ cần chung 1 Wi-Fi (hoặc dùng điểm phát sóng cá nhân không bật 4G), quét mã QR là mở lật sách ngay.
+      </div>
+      <div class="info-item">
+        <strong>2. Lưu xem lại khi mất mạng (PWA Cache)</strong>
+        Khi điện thoại đã mở link sách 1 lần, trình duyệt tự lưu vào bộ nhớ đệm — tắt Wi-Fi mở lại link đó vẫn xem được.
+      </div>
+      <div class="info-item">
+        <strong>3. File HTML độc lập (Offline 100%)</strong>
+        Bấm nút <span class="code-chip">Xuất file HTML độc lập</span> để tải 1 file <code>.html</code> duy nhất. Double-click mở trên bất kỳ máy nào không cần server hay mạng.
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/vendor/pdf.min.js"></script>
+  <script src="/vendor/page-flip.browser.js"></script>
+  <script src="/vendor/qrcode-generator.js"></script>
+  <script src="/exporter.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

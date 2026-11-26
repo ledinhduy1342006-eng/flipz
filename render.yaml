@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: flipz
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/info
+    envVars:
+      - key: PORT
+        value: 8787

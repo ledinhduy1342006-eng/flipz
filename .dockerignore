@@ -1,0 +1,6 @@
+data/
+node_modules/
+.git/
+*.bat
+*.ps1
+*.pdf
